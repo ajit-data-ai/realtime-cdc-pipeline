@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+checkpoints/
+spark-warehouse/
+.DS_Store
+*.log

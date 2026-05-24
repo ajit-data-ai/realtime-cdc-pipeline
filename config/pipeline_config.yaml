@@ -1,0 +1,23 @@
+kafka:
+  bootstrap_servers: "localhost:9092"
+  schema_registry_url: "http://localhost:8081"
+  topics:
+    orders: "cdc.public.orders"
+    customers: "cdc.public.customers"
+    products: "cdc.public.products"
+
+storage:
+  warehouse_path: "s3a://lakehouse/warehouse"
+  s3_endpoint: "http://localhost:9000"
+  access_key: "minioadmin"
+  secret_key: "minioadmin"
+
+streaming:
+  checkpoint_path: "s3a://lakehouse/checkpoints"
+  trigger_interval: "30 seconds"
+  max_offsets_per_trigger: 50000
+
+maintenance:
+  target_file_size_mb: 256
+  retain_snapshots: 5
+  schedule_cron: "0 2 * * *"
